@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Home - Lịch Sử</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/history.css" />
+    <link rel="stylesheet" href="css/theme-light.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" type="image/png" href="favicon.png?v=2" sizes="256x256" />
+    <link rel="shortcut icon" href="favicon.png?v=2" />
+  </head>
+  <body>
+    <!-- Background Effects -->
+    <div class="bg-effects">
+      <div class="glow-1"></div>
+      <div class="glow-2"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header glass-panel">
+      <div class="header-content">
+        <!-- Logo -->
+        <div class="logo">
+          <div class="logo-icon">
+            <span class="material-symbols-outlined">door_front</span>
+          </div>
+          <div class="logo-text">
+            <h1>Smart Home</h1>
+            <p>v3.0</p>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="nav">
+          <a href="index.html" class="nav-link">
+            <span class="material-symbols-outlined">sports_esports</span>
+            <span>Điều Khiển</span>
+          </a>
+          <a href="history.html" class="nav-link active">
+            <span class="material-symbols-outlined">assignment</span>
+            <span>Lịch Sử</span>
+          </a>
+          <a href="admin.html" class="nav-link">
+            <span class="material-symbols-outlined">shield_person</span>
+            <span>Tài khoản</span>
+          </a>
+          <a href="settings.html" class="nav-link">
+            <span class="material-symbols-outlined">settings</span>
+            <span>Cài Đặt</span>
+          </a>
+        </nav>
+
+        <!-- Right Side -->
+        <div class="header-right">
+          <div class="clock">
+            <span class="clock-time" id="clockTime">--:--:--</span>
+            <span class="clock-date" id="clockDate">---</span>
+          </div>
+          <div class="status-badge">
+            <span class="status-dot"></span>
+            <span class="status-text" id="connectionStatus"
+              >Đang kết nối...</span
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <section class="glass-panel history-section">
+        <!-- Header -->
+        <div class="history-header">
+          <div class="history-title">
+            <div class="title-icon">
+              <span class="material-symbols-outlined">manage_history</span>
+            </div>
+            <h2>Lịch Sử Hoạt Động</h2>
+          </div>
+
+          <div class="history-actions">
+            <div class="search-box">
+              <span class="material-symbols-outlined">search</span>
+              <input
+                type="text"
+                class="glass-input"
+                id="searchInput"
+                placeholder="Tìm kiếm sự kiện..."
+              />
+            </div>
+            <button
+              class="btn-icon btn-danger"
+              onclick="deleteSelected()"
+              title="Xóa mục đã chọn"
+            >
+              <span class="material-symbols-outlined">delete</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="history-filters">
+          <div class="filters-actions">
+            <button class="btn btn-today" onclick="filterToday()">
+              <span class="material-symbols-outlined">today</span>
+              Hôm nay
+            </button>
+            <button
+              class="btn-icon btn-calendar"
+              onclick="openDatePicker()"
+              title="Chọn ngày từ lịch"
+            >
+              <span class="material-symbols-outlined">calendar_month</span>
+            </button>
+            <button
+              class="btn-icon"
+              onclick="clearFilters()"
+              title="Xem tất cả"
+            >
+              <span class="material-symbols-outlined">filter_alt</span>
+            </button>
+          </div>
+
+          <div class="filters-range">
+            <div class="filter-group">
+              <label>Từ (Ngày & Giờ)</label>
+              <input
+                type="text"
+                class="glass-input"
+                id="filterStart"
+                placeholder="Chọn thời gian bắt đầu"
+              />
+            </div>
+            <div class="filter-group">
+              <label>Đến (Ngày & Giờ)</label>
+              <input
+                type="text"
+                class="glass-input"
+                id="filterEnd"
+                placeholder="Chọn thời gian kết thúc"
+              />
+            </div>
+          </div>
+
+          <div class="filters-date">
+            <div class="filter-group">
+              <label>Ngày</label>
+              <select class="glass-input" id="filterDay">
+                <option value="">Tất cả</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label>Tháng</label>
+              <select class="glass-input" id="filterMonth">
+                <option value="">Tất cả</option>
+                <option value="1">Tháng 1</option>
+                <option value="2">Tháng 2</option>
+                <option value="3">Tháng 3</option>
+                <option value="4">Tháng 4</option>
+                <option value="5">Tháng 5</option>
+                <option value="6">Tháng 6</option>
+                <option value="7">Tháng 7</option>
+                <option value="8">Tháng 8</option>
+                <option value="9">Tháng 9</option>
+                <option value="10">Tháng 10</option>
+                <option value="11">Tháng 11</option>
+                <option value="12">Tháng 12</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label>Năm</label>
+              <select class="glass-input" id="filterYear">
+                <option value="">Tất cả</option>
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filters-apply">
+            <button class="btn btn-filter" onclick="applyFilters()">
+              Áp dụng
+            </button>
+          </div>
+        </div>
+
+        <!-- Table Header -->
+        <div class="table-header">
+          <div class="col-checkbox">
+            <input
+              type="checkbox"
+              id="selectAll"
+              onchange="toggleSelectAll()"
+            />
+          </div>
+          <div class="col-event">Hành động / Sự kiện</div>
+          <div class="col-time">Thời gian</div>
+          <div class="col-user">Người thực hiện</div>
+          <div class="col-status">Trạng thái</div>
+        </div>
+
+        <!-- Table Body -->
+        <div class="table-body" id="historyList">
+          <div class="loading">
+            <span class="material-symbols-outlined spinning">sync</span>
+            <p>Đang tải dữ liệu...</p>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <button class="btn-icon" onclick="prevPage()" id="btnPrev" disabled>
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <span id="pageInfo">Trang 1 / 1</span>
+          <button class="btn-icon" onclick="nextPage()" id="btnNext" disabled>
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav">
+      <div class="nav-items">
+        <a href="index.html" class="nav-item">
+          <span class="material-symbols-outlined">sports_esports</span>
+          <span>Điều Khiển</span>
+        </a>
+        <a href="history.html" class="nav-item active">
+          <span class="material-symbols-outlined">assignment</span>
+          <span>Lịch Sử</span>
+        </a>
+        <a href="admin.html" class="nav-item">
+          <span class="material-symbols-outlined">shield_person</span>
+          <span>Tài khoản</span>
+        </a>
+        <a href="settings.html" class="nav-item">
+          <span class="material-symbols-outlined">settings</span>
+          <span>Cài Đặt</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Date Picker Modal -->
+    <div class="date-picker-modal" id="datePickerModal">
+      <div class="date-picker-content">
+        <div class="date-picker-header">
+          <h3>Chọn Ngày</h3>
+          <button class="date-picker-close" onclick="closeDatePicker()">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <div class="date-picker-nav">
+          <button onclick="prevMonth()">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <span class="date-picker-month-year" id="datePickerMonthYear"
+            >Tháng 1, 2026</span
+          >
+          <button onclick="nextMonth()">
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+        </div>
+
+        <div class="date-picker-weekdays">
+          <span>CN</span>
+          <span>T2</span>
+          <span>T3</span>
+          <span>T4</span>
+          <span>T5</span>
+          <span>T6</span>
+          <span>T7</span>
+        </div>
+
+        <div class="date-picker-days" id="datePickerDays">
+          <!-- Days will be generated by JavaScript -->
+        </div>
+
+        <div class="date-picker-footer">
+          <button class="btn-cancel" onclick="closeDatePicker()">Hủy</button>
+          <button class="btn-apply" onclick="applyDatePicker()">Áp dụng</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Smart Home v3.0 - Developed by Duc Long</p>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <!-- App Scripts -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/history.js"></script>
+  </body>
+</html>
